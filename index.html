@@ -193,6 +193,18 @@
 </head>
 
 <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <!-- Shifts CARTO dark_all blue-gray water (#2C353C) to neutral #262626 while keeping neutral land (#0E0E0E), borders, and labels unchanged -->
+            <filter id="water-to-charcoal" color-interpolation-filters="sRGB">
+                <feColorMatrix type="matrix" values="
+                    1.375  0  -0.375  0  0
+                    0.9375 1  -0.9375 0  0
+                    1.375  0  -0.375  0  0
+                    0      0   0      1  0" />
+            </filter>
+        </defs>
+    </svg>
     <div id="map"></div>
     <div id="menu"></div> // Edit it
     <script src="js/qgis2web_expressions.js"></script>
@@ -405,6 +417,7 @@
         }
         map.createPane('pane_World_0');
         map.getPane('pane_World_0').style.zIndex = 300;
+        map.getPane('pane_World_0').style.filter = 'url(#water-to-charcoal)';
         var layer_World_0 = L.tileLayer('https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png?key=cb1_2l1d_1_d75ca827b7adf81f884648fc', {
             pane: 'pane_World_0',
             opacity: 1.0,
@@ -534,7 +547,7 @@
                         weight: 1.0,
                         fill: true,
                         fillOpacity: 0.75,
-                        fillColor: 'rgba(220,233,246,0.65)',
+                        fillColor: 'rgba(223,236,247,0.65)',
                         interactive: true,
                     }
                     break;
@@ -549,7 +562,7 @@
                         weight: 1.0,
                         fill: true,
                         fillOpacity: 0.75,
-                        fillColor: 'rgba(190,216,236,0.65)',
+                        fillColor: 'rgba(200,220,240,0.65)',
                         interactive: true,
                     }
                     break;
@@ -564,7 +577,7 @@
                         weight: 1.0,
                         fill: true,
                         fillOpacity: 0.75,
-                        fillColor: 'rgba(143,194,222,0.65)',
+                        fillColor: 'rgba(163,204,227,0.65)',
                         interactive: true,
                     }
                     break;
@@ -579,7 +592,7 @@
                         weight: 1.0,
                         fill: true,
                         fillOpacity: 0.75,
-                        fillColor: 'rgba(91,163,208,0.65)',
+                        fillColor: 'rgba(115,178,216,0.65)',
                         interactive: true,
                     }
                     break;
@@ -594,7 +607,7 @@
                         weight: 1.0,
                         fill: true,
                         fillOpacity: 0.75,
-                        fillColor: 'rgba(50,130,190,0.65)',
+                        fillColor: 'rgba(74,151,201,0.65)',
                         interactive: true,
                     }
                     break;
@@ -609,11 +622,26 @@
                         weight: 1.0,
                         fill: true,
                         fillOpacity: 0.75,
-                        fillColor: 'rgba(17,92,165,0.65)',
+                        fillColor: 'rgba(41,121,185,0.65)',
                         interactive: true,
                     }
                     break;
                 case '2026':
+                    return {
+                        pane: 'pane_AllCountries_1',
+                        opacity: 1,
+                        color: 'rgba(82,82,82,1.0)',
+                        dashArray: '',
+                        lineCap: 'butt',
+                        lineJoin: 'miter',
+                        weight: 1.0,
+                        fill: true,
+                        fillOpacity: 0.75,
+                        fillColor: 'rgba(13,88,161,0.65)',
+                        interactive: true,
+                    }
+                    break;
+                case '2027':
                     return {
                         pane: 'pane_AllCountries_1',
                         opacity: 1,
@@ -1236,7 +1264,7 @@
             { label: '<img src="legend/Friends_4.png" /> Friends', layer: layer_Friends_4 },
             { label: '<img src="legend/CountriesofTheCoins_3.png" /> Countries of The Coins', layer: layer_CountriesofTheCoins_3 },
             { label: '<img src="legend/PathtakenbytheCoins_2.png" /> Path taken by the Coins', layer: layer_PathtakenbytheCoins_2 },
-            { label: 'All Countries <br /><table><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20190.png" /></td><td>2019</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20201.png" /></td><td>2020</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20212.png" /></td><td>2021</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20223.png" /></td><td>2022</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20234.png" /></td><td>2023</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20245.png" /></td><td>2024</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20256.png" /></td><td>2025</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20267.png" /></td><td>2026</td></tr></table>', layer: layer_AllCountries_1 },
+            { label: 'All Countries <br /><table><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20190.png" /></td><td>2019</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20201.png" /></td><td>2020</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20212.png" /></td><td>2021</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20223.png" /></td><td>2022</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20234.png" /></td><td>2023</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20245.png" /></td><td>2024</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20256.png" /></td><td>2025</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20267.png" /></td><td>2026</td></tr><tr><td style="text-align: center;"><img src="legend/AllCountries_1_20278.png" /></td><td>2027</td></tr></table>', layer: layer_AllCountries_1 },
             { label: "World", layer: layer_World_0 },]
         var lay = L.control.layers.tree(null, overlaysTree, {
             //namedToggle: true,
@@ -1455,20 +1483,20 @@
         var sel_Year = document.getElementById('div_Year');
         noUiSlider.create(sel_Year, {
             connect: true,
-            start: [2019, 2026],
+            start: [2019, 2027],
             step: 1,
             format: wNumb({
                 decimals: 0,
             }),
             range: {
                 min: 2019,
-                max: 2026
+                max: 2027
             },
             pips: {
                 mode: 'steps',
                 density: 10,
                 filter: function (value, type) {
-                    return (value === 2019 || value === 2026) ? 1 : 2;
+                    return (value === 2019 || value === 2027) ? 1 : 2;
                 },
                 format: wNumb({
                     decimals: 0
